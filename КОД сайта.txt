@@ -1,0 +1,1448 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ИП Кузнецов Кирилл | Электромонтажные работы в Твери</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        :root {
+            --primary-dark: #1a3a6c;
+            --primary-medium: #2c5282;
+            --primary-light: #3a6ea5;
+            --accent-gold: #ffc107;
+            --accent-orange: #fd7e14;
+            --light-bg: #f8f9fa;
+            --dark-text: #212529;
+            --medium-text: #495057;
+            --light-text: #6c757d;
+            --success: #28a745;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            --shadow-hover: 0 6px 15px rgba(0, 0, 0, 0.15);
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--dark-text);
+            background-color: var(--light-bg);
+            overflow-x: hidden;
+        }
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        /* Header Styles */
+        header {
+            background: linear-gradient(135deg, var(--primary-dark), var(--primary-medium));
+            color: white;
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: var(--shadow);
+        }
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        .logo-icon {
+            background: linear-gradient(135deg, var(--accent-gold), var(--accent-orange));
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 1.8rem;
+            color: var(--primary-dark);
+            flex-shrink: 0;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        }
+        .logo-text h1 {
+            font-size: 1.8rem;
+            margin-bottom: 3px;
+        }
+        .logo-text p {
+            font-size: 0.95rem;
+            opacity: 0.95;
+            font-weight: 300;
+        }
+        .contacts {
+            display: flex;
+            gap: 25px;
+            margin-top: 8px;
+            flex-wrap: wrap;
+        }
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 500;
+        }
+        .contact-item i {
+            font-size: 1.3rem;
+            color: var(--accent-gold);
+        }
+        /* Navigation Styles */
+        nav {
+            background-color: var(--primary-medium);
+            box-shadow: var(--shadow);
+        }
+        .nav-container {
+            display: flex;
+            list-style: none;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        .nav-item {
+            position: relative;
+        }
+        .nav-link {
+            display: block;
+            color: white;
+            text-decoration: none;
+            padding: 16px 28px;
+            font-weight: 500;
+            font-size: 1.05rem;
+            transition: all 0.3s;
+            text-align: center;
+        }
+        .nav-link:hover, .nav-link.active {
+            background: linear-gradient(135deg, var(--primary-dark), #0d2a52);
+            box-shadow: inset 0 -3px 0 var(--accent-gold);
+        }
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(26, 58, 108, 0.88), rgba(13, 42, 82, 0.92)), url('https://images.unsplash.com/photo-1581094794323-8f4f6794948b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1200&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            text-align: center;
+            padding: 100px 20px;
+            margin-bottom: 50px;
+        }
+        .hero h2 {
+            font-size: 3.8rem;
+            margin-bottom: 25px;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+            line-height: 1.2;
+        }
+        .hero p {
+            font-size: 1.6rem;
+            max-width: 850px;
+            margin: 0 auto 35px;
+            text-shadow: 0 1px 5px rgba(0, 0, 0, 0.3);
+            opacity: 0.95;
+        }
+        .hero-subtitle {
+            font-size: 1.3rem;
+            max-width: 700px;
+            margin: 25px auto 0;
+            opacity: 0.9;
+            font-weight: 300;
+        }
+        /* Section Styles */
+        .section {
+            padding: 70px 0;
+        }
+        .section-title {
+            text-align: center;
+            margin-bottom: 55px;
+            position: relative;
+        }
+        .section-title h2 {
+            font-size: 2.7rem;
+            color: var(--primary-dark);
+            display: inline-block;
+            padding-bottom: 12px;
+            position: relative;
+        }
+        .section-title h2:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 90px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--accent-gold), var(--accent-orange));
+            border-radius: 2px;
+        }
+        .section-title p {
+            color: var(--light-text);
+            margin-top: 18px;
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        /* About Section */
+        .about-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 45px;
+            align-items: center;
+            margin-top: 30px;
+        }
+        .about-text h3 {
+            font-size: 2.2rem;
+            color: var(--primary-dark);
+            margin-bottom: 25px;
+            position: relative;
+            padding-bottom: 12px;
+        }
+        .about-text h3:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 60px;
+            height: 3px;
+            background: var(--accent-gold);
+            border-radius: 2px;
+        }
+        .about-text p {
+            margin-bottom: 20px;
+            font-size: 1.05rem;
+        }
+        .about-stats {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+            margin-top: 30px;
+        }
+        .stat-item {
+            text-align: center;
+            padding: 20px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s;
+        }
+        .stat-item:hover {
+            transform: translateY(-5px);
+        }
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--primary-medium);
+            margin-bottom: 8px;
+        }
+        .stat-label {
+            font-weight: 500;
+            color: var(--medium-text);
+            font-size: 1.1rem;
+        }
+        .about-image {
+            background: linear-gradient(45deg, var(--primary-medium), var(--primary-dark));
+            border-radius: 15px;
+            height: 450px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.8rem;
+            font-weight: 600;
+            text-align: center;
+            padding: 20px;
+            box-shadow: var(--shadow-hover);
+            position: relative;
+            overflow: hidden;
+        }
+        .about-image:after {
+            content: "ИП Кузнецов К.С.";
+            position: absolute;
+            bottom: 25px;
+            right: 25px;
+            font-size: 1.5rem;
+            font-weight: 700;
+            opacity: 0.2;
+            transform: rotate(-15deg);
+        }
+        /* Services Section */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+        .service-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: all 0.4s;
+        }
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-hover);
+        }
+        .service-icon {
+            height: 180px;
+            background: linear-gradient(135deg, var(--primary-medium), var(--primary-dark));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4.5rem;
+            color: var(--accent-gold);
+        }
+        .service-content {
+            padding: 25px;
+        }
+        .service-title {
+            font-size: 1.7rem;
+            color: var(--primary-dark);
+            margin-bottom: 15px;
+        }
+        .service-desc {
+            color: var(--medium-text);
+            margin-bottom: 20px;
+            line-height: 1.7;
+        }
+        .service-list {
+            list-style: none;
+            margin-bottom: 20px;
+        }
+        .service-list li {
+            padding-left: 25px;
+            position: relative;
+            margin-bottom: 10px;
+            line-height: 1.6;
+        }
+        .service-list li:before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 20px;
+            height: 20px;
+            background: var(--accent-gold);
+            color: var(--primary-dark);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 0.85rem;
+        }
+        /* Calculator Section */
+        .calculator-container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: var(--shadow-hover);
+            padding: 45px;
+            max-width: 950px;
+            margin: 0 auto;
+        }
+        .calculator-title {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+        .calculator-title h3 {
+            font-size: 2.3rem;
+            color: var(--primary-dark);
+            margin-bottom: 15px;
+        }
+        .calculator-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-bottom: 35px;
+        }
+        .calc-group {
+            margin-bottom: 15px;
+        }
+        .calc-group label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 500;
+            color: var(--primary-dark);
+            font-size: 1.05rem;
+        }
+        .calc-group input, .calc-group select {
+            width: 100%;
+            padding: 14px 18px;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            background: #f9f9f9;
+            transition: all 0.3s;
+        }
+        .calc-group input:focus, .calc-group select:focus {
+            outline: none;
+            border-color: var(--accent-gold);
+            background: white;
+            box-shadow: 0 0 0 3px rgba(255, 193, 7, 0.2);
+        }
+        .calc-checkboxes {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 12px;
+            margin-top: 10px;
+        }
+        .calc-checkbox {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+        }
+        .calc-checkbox input {
+            width: auto;
+            margin: 0;
+        }
+        .btn {
+            background: linear-gradient(135deg, var(--accent-gold), var(--accent-orange));
+            color: var(--primary-dark);
+            border: none;
+            padding: 16px 45px;
+            border-radius: 50px;
+            font-size: 1.25rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: block;
+            margin: 30px auto 0;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+            background: linear-gradient(135deg, var(--accent-orange), #e07a0c);
+        }
+        .calc-result {
+            margin-top: 40px;
+            padding: 35px;
+            background: linear-gradient(135deg, var(--primary-dark), var(--primary-medium));
+            border-radius: 18px;
+            color: white;
+            text-align: center;
+            display: none;
+        }
+        .calc-result.show {
+            display: block;
+            animation: fadeIn 0.6s ease-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .result-title {
+            font-size: 1.8rem;
+            margin-bottom: 25px;
+            position: relative;
+            padding-bottom: 15px;
+        }
+        .result-title:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 70px;
+            height: 3px;
+            background: var(--accent-gold);
+            border-radius: 2px;
+        }
+        .result-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 25px;
+            margin-top: 20px;
+        }
+        .result-item {
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.12);
+            border-radius: 12px;
+        }
+        .result-value {
+            font-size: 2.2rem;
+            font-weight: 800;
+            margin: 10px 0;
+            color: var(--accent-gold);
+        }
+        .result-label {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+        .result-breakdown {
+            margin-top: 30px;
+            padding-top: 25px;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        .breakdown-title {
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+        }
+        .breakdown-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            font-size: 1.05rem;
+        }
+        .breakdown-item {
+            display: flex;
+            justify-content: space-between;
+        }
+        .breakdown-item span:first-child {
+            opacity: 0.9;
+        }
+        .breakdown-item span:last-child {
+            font-weight: 700;
+            color: var(--accent-gold);
+        }
+        /* Portfolio Section */
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+        .portfolio-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: all 0.4s;
+        }
+        .portfolio-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-hover);
+        }
+        .portfolio-img {
+            height: 200px;
+            background: linear-gradient(45deg, var(--primary-medium), var(--primary-light));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            font-size: 1.4rem;
+            text-align: center;
+            padding: 15px;
+        }
+        .portfolio-content {
+            padding: 22px;
+        }
+        .portfolio-title {
+            font-size: 1.6rem;
+            color: var(--primary-dark);
+            margin-bottom: 10px;
+        }
+        .portfolio-location {
+            color: var(--accent-orange);
+            font-weight: 500;
+            margin-bottom: 12px;
+            display: block;
+        }
+        .portfolio-desc {
+            color: var(--medium-text);
+            line-height: 1.7;
+            margin-bottom: 15px;
+        }
+        .portfolio-stats {
+            display: flex;
+            justify-content: space-between;
+            font-weight: 500;
+            color: var(--primary-medium);
+            font-size: 0.95rem;
+        }
+        /* Contact Section */
+        .contact-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 50px;
+            margin-top: 40px;
+        }
+        .contact-info h3 {
+            font-size: 2.1rem;
+            color: var(--primary-dark);
+            margin-bottom: 30px;
+            position: relative;
+            padding-bottom: 12px;
+        }
+        .contact-info h3:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 55px;
+            height: 3px;
+            background: var(--accent-gold);
+            border-radius: 2px;
+        }
+        .contact-details {
+            margin-top: 25px;
+        }
+        .contact-item {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 25px;
+            align-items: flex-start;
+        }
+        .contact-icon {
+            min-width: 45px;
+            height: 45px;
+            background: linear-gradient(135deg, var(--accent-gold), var(--accent-orange));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            flex-shrink: 0;
+            font-size: 1.2rem;
+            color: var(--primary-dark);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+        }
+        .contact-text h4 {
+            font-size: 1.35rem;
+            margin-bottom: 5px;
+            color: var(--primary-dark);
+        }
+        .contact-text p, .contact-text a {
+            color: var(--medium-text);
+            text-decoration: none;
+            transition: color 0.3s;
+            line-height: 1.6;
+            font-size: 1.05rem;
+        }
+        .contact-text a:hover {
+            color: var(--accent-orange);
+        }
+        .contact-form .form-group {
+            margin-bottom: 22px;
+        }
+        .contact-form label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 500;
+            color: var(--primary-dark);
+            font-size: 1.05rem;
+        }
+        .contact-form input,
+        .contact-form textarea,
+        .contact-form select {
+            width: 100%;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            font-size: 1.05rem;
+            background: white;
+            transition: all 0.3s;
+        }
+        .contact-form input:focus,
+        .contact-form textarea:focus,
+        .contact-form select:focus {
+            outline: none;
+            border-color: var(--accent-gold);
+            box-shadow: 0 0 0 3px rgba(255, 193, 7, 0.25);
+        }
+        .contact-form textarea {
+            min-height: 160px;
+            resize: vertical;
+        }
+        .form-note {
+            font-size: 0.9rem;
+            color: var(--light-text);
+            margin-top: 8px;
+            font-style: italic;
+        }
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, var(--primary-dark), #0a2145);
+            color: rgba(255, 255, 255, 0.85);
+            text-align: center;
+            padding: 40px 0 25px;
+            margin-top: 30px;
+        }
+        .footer-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .footer-logo {
+            font-size: 2.2rem;
+            font-weight: 800;
+            margin-bottom: 15px;
+            color: var(--accent-gold);
+            display: block;
+        }
+        .footer-desc {
+            margin: 20px 0;
+            font-size: 1.15rem;
+            opacity: 0.9;
+            line-height: 1.7;
+        }
+        .footer-legal {
+            margin-top: 25px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.15);
+            font-size: 0.95rem;
+            opacity: 0.8;
+            line-height: 1.6;
+        }
+        .requisites {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            margin-top: 20px;
+            text-align: left;
+            box-shadow: var(--shadow);
+        }
+        .requisites h4 {
+            color: var(--primary-dark);
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .requisites p {
+            margin-bottom: 8px;
+            font-size: 1.05rem;
+            line-height: 1.6;
+        }
+        .requisites strong {
+            color: var(--primary-medium);
+        }
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .hero h2 {
+                font-size: 3.2rem;
+            }
+            .hero p {
+                font-size: 1.45rem;
+            }
+            .about-image {
+                height: 400px;
+            }
+        }
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                text-align: center;
+                gap: 20px;
+            }
+            .contacts {
+                justify-content: center;
+            }
+            .nav-container {
+                flex-wrap: wrap;
+            }
+            .nav-link {
+                padding: 14px 18px;
+                font-size: 1rem;
+            }
+            .hero {
+                padding: 70px 20px;
+            }
+            .hero h2 {
+                font-size: 2.6rem;
+            }
+            .hero p {
+                font-size: 1.3rem;
+            }
+            .section {
+                padding: 50px 0;
+            }
+            .section-title h2 {
+                font-size: 2.3rem;
+            }
+            .calculator-container {
+                padding: 30px 25px;
+            }
+            .calc-result {
+                padding: 25px;
+            }
+            .result-value {
+                font-size: 1.9rem;
+            }
+            .contact-container {
+                grid-template-columns: 1fr;
+            }
+            .btn {
+                width: 100%;
+                padding: 16px;
+            }
+        }
+        @media (max-width: 480px) {
+            .logo-text h1 {
+                font-size: 1.6rem;
+            }
+            .logo-text p {
+                font-size: 0.9rem;
+            }
+            .hero h2 {
+                font-size: 2.3rem;
+            }
+            .hero p {
+                font-size: 1.2rem;
+            }
+            .section-title h2 {
+                font-size: 2rem;
+            }
+            .about-stats {
+                grid-template-columns: 1fr;
+            }
+            .service-title {
+                font-size: 1.55rem;
+            }
+            .portfolio-title {
+                font-size: 1.45rem;
+            }
+            .result-grid {
+                grid-template-columns: 1fr;
+            }
+            .breakdown-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <div class="logo-icon">КК</div>
+                <div class="logo-text">
+                    <h1>ИП Кузнецов Кирилл Станиславович</h1>
+                    <p>Электромонтажные работы в Твери и области</p>
+                </div>
+            </div>
+            <div class="contacts">
+                <div class="contact-item">
+                    <span>📱 +7 (910) 668-55-77</span>
+                </div>
+                <div class="contact-item">
+                    <span>✉️ kuznetsov@elektro-tver.ru</span>
+                </div>
+                <div class="contact-item">
+                    <span>🏢 г. Тверь, ул. Симеоновская, 25</span>
+                </div>
+            </div>
+        </div>
+    </header>
+    
+    <nav>
+        <ul class="nav-container">
+            <li class="nav-item"><a href="#about" class="nav-link active">Обо мне</a></li>
+            <li class="nav-item"><a href="#services" class="nav-link">Услуги</a></li>
+            <li class="nav-item"><a href="#portfolio" class="nav-link">Портфолио</a></li>
+            <li class="nav-item"><a href="#calculator" class="nav-link">Калькулятор</a></li>
+            <li class="nav-item"><a href="#contact" class="nav-link">Контакты</a></li>
+        </ul>
+    </nav>
+    
+    <section class="hero">
+        <div class="container">
+            <h2>Профессиональные электромонтажные работы в Твери</h2>
+            <p>Надежный электрик с 12-летним опытом для квартир, домов и коммерческих объектов</p>
+            <a href="#contact" class="btn">Вызвать электрика</a>
+            <p class="hero-subtitle">Лицензированный специалист с допуском до 1000В | Гарантия на все работы | Прозрачные цены без скрытых платежей</p>
+        </div>
+    </section>
+    
+    <section id="about" class="section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Обо мне</h2>
+                <p>Почему стоит выбрать именно меня для электромонтажных работ в Твери</p>
+            </div>
+            
+            <div class="about-content">
+                <div class="about-text">
+                    <h3>Мой профессиональный путь</h3>
+                    <p>Здравствуйте! Меня зовут Кузнецов Кирилл Станиславович, я профессиональный электрик с 12-летним стажем работы в сфере электромонтажа. С 2014 года успешно выполняю проекты различной сложности в Твери и Тверской области.</p>
+                    <p>В 2020 году зарегистрировался как индивидуальный предприниматель, чтобы официально предоставлять услуги электромонтажа населению и бизнесу. Имею все необходимые допуски и разрешения для работы с электрическими сетями до 1000В.</p>
+                    <p>Мой подход к работе основан на трех принципах: качество, безопасность и честность. Я лично контролирую каждый этап работ и использую только сертифицированные материалы от проверенных поставщиков.</p>
+                    
+                    <div class="about-stats">
+                        <div class="stat-item">
+                            <div class="stat-number">12+</div>
+                            <div class="stat-label">Лет опыта</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">350+</div>
+                            <div class="stat-label">Выполненных проектов</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">5 лет</div>
+                            <div class="stat-label">Работы как ИП</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">100%</div>
+                            <div class="stat-label">Довольных клиентов</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-image">
+                    <div>
+                        <p>ИП Кузнецов Кирилл Станиславович</p>
+                        <p style="margin-top: 15px; font-size: 1.4rem; font-weight: 300;">Ваш надежный электрик в Твери</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section id="services" class="section" style="background-color: #eef2f7;">
+        <div class="container">
+            <div class="section-title">
+                <h2>Услуги</h2>
+                <p>Полный спектр электромонтажных работ для жилых и коммерческих объектов</p>
+            </div>
+            
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">⚡</div>
+                    <div class="service-content">
+                        <h3 class="service-title">Электропроводка в квартирах</h3>
+                        <p class="service-desc">Полная замена или модернизация электропроводки в квартирах любой площади и планировки.</p>
+                        <ul class="service-list">
+                            <li>Замена проводки в старых домах</li>
+                            <li>Электрификация новостроек</li>
+                            <li>Установка распределительных щитов</li>
+                            <li>Монтаж розеток и выключателей</li>
+                        </ul>
+                        <div style="font-weight: 600; color: var(--primary-medium);">От 35 000 ₽</div>
+                    </div>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">🏠</div>
+                    <div class="service-content">
+                        <h3 class="service-title">Электрика в частных домах</h3>
+                        <p class="service-desc">Комплексное электроснабжение загородных домов, коттеджей и дачных построек.</p>
+                        <ul class="service-list">
+                            <li>Ввод электричества в дом</li>
+                            <li>Внутренняя разводка</li>
+                            <li>Системы заземления и молниезащиты</li>
+                            <li>Уличное освещение</li>
+                        </ul>
+                        <div style="font-weight: 600; color: var(--primary-medium);">От 65 000 ₽</div>
+                    </div>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">🏢</div>
+                    <div class="service-content">
+                        <h3 class="service-title">Коммерческие объекты</h3>
+                        <p class="service-desc">Электромонтаж для офисов, магазинов, ресторанов и производственных помещений.</p>
+                        <ul class="service-list">
+                            <li>Проектирование электросетей</li>
+                            <li>Монтаж промышленного оборудования</li>
+                            <li>Системы аварийного освещения</li>
+                            <li>Электроснабжение торговых площадей</li>
+                        </ul>
+                        <div style="font-weight: 600; color: var(--primary-medium);">Цена по смете</div>
+                    </div>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">💡</div>
+                    <div class="service-content">
+                        <h3 class="service-title">Освещение и автоматика</h3>
+                        <p class="service-desc">Современные системы освещения и автоматизации для комфорта и экономии энергии.</p>
+                        <ul class="service-list">
+                            <li>Умное освещение</li>
+                            <li>Датчики движения и присутствия</li>
+                            <li>Системы управления освещением</li>
+                            <li>Светодиодные решения</li>
+                        </ul>
+                        <div style="font-weight: 600; color: var(--primary-medium);">От 20 000 ₽</div>
+                    </div>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">🔌</div>
+                    <div class="service-content">
+                        <h3 class="service-title">Подключение оборудования</h3>
+                        <p class="service-desc">Безопасное подключение сложного электрического оборудования в домах и на предприятиях.</p>
+                        <ul class="service-list">
+                            <li>Электроплиты и варочные панели</li>
+                            <li>Бойлеры и тепловые насосы</li>
+                            <li>Промышленное оборудование</li>
+                            <li>Электрокотлы и системы отопления</li>
+                        </ul>
+                        <div style="font-weight: 600; color: var(--primary-medium);">От 5 000 ₽</div>
+                    </div>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">🛠️</div>
+                    <div class="service-content">
+                        <h3 class="service-title">Диагностика и ремонт</h3>
+                        <p class="service-desc">Поиск и устранение неисправностей в электрических сетях любой сложности.</p>
+                        <ul class="service-list">
+                            <li>Поиск обрывов и коротких замыканий</li>
+                            <li>Ремонт распределительных щитов</li>
+                            <li>Замена неисправных элементов</li>
+                            <li>Тестирование и наладка систем</li>
+                        </ul>
+                        <div style="font-weight: 600; color: var(--primary-medium);">Выезд от 1 500 ₽</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section id="portfolio" class="section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Портфолио работ</h2>
+                <p>Примеры успешно выполненных проектов по электромонтажу в Твери</p>
+            </div>
+            
+            <div class="portfolio-grid">
+                <div class="portfolio-card">
+                    <div class="portfolio-img">Электропроводка в 3-комнатной квартире, ЖК "Волжский"</div>
+                    <div class="portfolio-content">
+                        <h3 class="portfolio-title">Квартира 85 м²</h3>
+                        <span class="portfolio-location">г. Тверь, ул. Волжская</span>
+                        <p class="portfolio-desc">Полная замена электропроводки, установка 45 розеток и 28 точек освещения, монтаж распределительного щита с УЗО.</p>
+                        <div class="portfolio-stats">
+                            <span>Срок: 10 дней</span>
+                            <span>Стоимость: 98 000 ₽</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="portfolio-card">
+                    <div class="portfolio-img">Электроснабжение частного дома 220 м²</div>
+                    <div class="portfolio-content">
+                        <h3 class="portfolio-title">Коттедж 220 м²</h3>
+                        <span class="portfolio-location">п. СНТ "Радужный", Тверская обл.</span>
+                        <p class="portfolio-desc">Полный комплекс работ: ввод электричества, внутренняя разводка, система заземления, уличное освещение, подключение насосной станции.</p>
+                        <div class="portfolio-stats">
+                            <span>Срок: 18 дней</span>
+                            <span>Стоимость: 285 000 ₽</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="portfolio-card">
+                    <div class="portfolio-img">Электромонтаж в офисном центре 350 м²</div>
+                    <div class="portfolio-content">
+                        <h3 class="portfolio-title">Офисный центр</h3>
+                        <span class="portfolio-location">г. Тверь, ул. Трехсвятская</span>
+                        <p class="portfolio-desc">Проектирование и монтаж электросетей для офисного центра, установка 120 розеток, системы аварийного освещения, серверная комната.</p>
+                        <div class="portfolio-stats">
+                            <span>Срок: 25 дней</span>
+                            <span>Стоимость: 620 000 ₽</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="portfolio-card">
+                    <div class="portfolio-img">Модернизация электрощита в хрущевке</div>
+                    <div class="portfolio-content">
+                        <h3 class="portfolio-title">Квартира 45 м²</h3>
+                        <span class="portfolio-location">г. Тверь, ул. Симеоновская</span>
+                        <p class="portfolio-desc">Замена устаревшего электрощита, установка современных автоматов и УЗО, частичная замена проводки в зоне кухни и ванной.</p>
+                        <div class="portfolio-stats">
+                            <span>Срок: 3 дня</span>
+                            <span>Стоимость: 28 500 ₽</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="portfolio-card">
+                    <div class="portfolio-img">Электрика в кафе 120 м²</div>
+                    <div class="portfolio-content">
+                        <h3 class="portfolio-title">Кафе "Уют"</h3>
+                        <span class="portfolio-location">г. Тверь, наб. Степана Разина</span>
+                        <p class="portfolio-desc">Полный электромонтаж для нового кафе: силовые линии для оборудования, система освещения с диммированием, розеточные группы, системы безопасности.</p>
+                        <div class="portfolio-stats">
+                            <span>Срок: 14 дней</span>
+                            <span>Стоимость: 195 000 ₽</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="portfolio-card">
+                    <div class="portfolio-img">Установка системы умного освещения</div>
+                    <div class="portfolio-content">
+                        <h3 class="portfolio-title">Квартира-студия</h3>
+                        <span class="portfolio-location">г. Тверь, ЖК "Новый город"</span>
+                        <p class="portfolio-desc">Монтаж системы умного освещения с управлением через смартфон, датчики движения в коридоре и ванной, регулируемая подсветка кухни.</p>
+                        <div class="portfolio-stats">
+                            <span>Срок: 5 дней</span>
+                            <span>Стоимость: 65 000 ₽</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section id="calculator" class="section" style="background-color: #eef2f7;">
+        <div class="container">
+            <div class="section-title">
+                <h2>Калькулятор стоимости работ</h2>
+                <p>Рассчитайте примерную стоимость электромонтажных работ для вашего объекта</p>
+            </div>
+            
+            <div class="calculator-container">
+                <div class="calculator-title">
+                    <h3>Расчет стоимости электромонтажа</h3>
+                    <p>Заполните параметры вашего объекта для получения ориентировочной сметы</p>
+                </div>
+                
+                <div class="calculator-grid">
+                    <div class="calc-group">
+                        <label for="objType">Тип объекта</label>
+                        <select id="objType">
+                            <option>Квартира</option>
+                            <option selected>Частный дом</option>
+                            <option>Офис</option>
+                            <option>Магазин</option>
+                            <option>Кафе/Ресторан</option>
+                            <option>Производство</option>
+                        </select>
+                    </div>
+                    <div class="calc-group">
+                        <label for="square">Площадь объекта (м²)</label>
+                        <input type="number" id="square" value="100" min="20" max="5000">
+                    </div>
+                    <div class="calc-group">
+                        <label for="rooms">Количество комнат/помещений</label>
+                        <input type="number" id="rooms" value="4" min="1" max="20">
+                    </div>
+                    <div class="calc-group">
+                        <label for="power">Требуемая мощность (кВт)</label>
+                        <input type="number" id="power" value="15" min="3" max="100">
+                    </div>
+                </div>
+                
+                <div class="calc-group">
+                    <label>Дополнительные работы (опционально)</label>
+                    <div class="calc-checkboxes">
+                        <label class="calc-checkbox">
+                            <input type="checkbox" checked> Замена проводки
+                        </label>
+                        <label class="calc-checkbox">
+                            <input type="checkbox" checked> Розетки и выключатели
+                        </label>
+                        <label class="calc-checkbox">
+                            <input type="checkbox"> Система заземления
+                        </label>
+                        <label class="calc-checkbox">
+                            <input type="checkbox"> Умное освещение
+                        </label>
+                        <label class="calc-checkbox">
+                            <input type="checkbox"> Уличное освещение
+                        </label>
+                        <label class="calc-checkbox">
+                            <input type="checkbox"> Слаботочные системы
+                        </label>
+                    </div>
+                </div>
+                
+                <button id="calcBtn" class="btn">Рассчитать стоимость</button>
+                
+                <div id="calcResult" class="calc-result">
+                    <h3 class="result-title">Расчетная стоимость работ</h3>
+                    <div class="result-grid">
+                        <div class="result-item">
+                            <div class="result-label">Общая стоимость</div>
+                            <div class="result-value" id="totalCost">0 ₽</div>
+                        </div>
+                        <div class="result-item">
+                            <div class="result-label">Срок выполнения</div>
+                            <div class="result-value" id="duration">0 дней</div>
+                        </div>
+                        <div class="result-item">
+                            <div class="result-label">Стоимость м²</div>
+                            <div class="result-value" id="costPerSq">0 ₽/м²</div>
+                        </div>
+                    </div>
+                    
+                    <div class="result-breakdown">
+                        <div class="breakdown-title">Структура затрат:</div>
+                        <div class="breakdown-grid">
+                            <div class="breakdown-item">
+                                <span>Материалы:</span>
+                                <span id="materialsCost">0 ₽</span>
+                            </div>
+                            <div class="breakdown-item">
+                                <span>Монтажные работы:</span>
+                                <span id="workCost">0 ₽</span>
+                            </div>
+                            <div class="breakdown-item">
+                                <span>Проект и схемы:</span>
+                                <span id="designCost">0 ₽</span>
+                            </div>
+                            <div class="breakdown-item">
+                                <span>Пуско-наладка:</span>
+                                <span id="commissioningCost">0 ₽</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div style="margin-top: 25px; padding-top: 20px; border-top: 1px solid rgba(255, 255, 255, 0.3);">
+                        <p style="font-size: 1.2rem; margin-bottom: 15px;">Готов приступить к работе в течение 3 дней после согласования сметы!</p>
+                        <button class="btn" style="background: linear-gradient(135deg, var(--accent-orange), #e07a0c); margin-top: 0;">Заказать услугу</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section id="contact" class="section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Контакты</h2>
+                <p>Свяжитесь со мной для обсуждения вашего проекта или вызова электрика</p>
+            </div>
+            
+            <div class="contact-container">
+                <div class="contact-info">
+                    <h3>Информация для связи</h3>
+                    <p>Я оперативно отвечаю на все запросы и готов проконсультировать вас по любым вопросам электромонтажных работ.</p>
+                    
+                    <div class="contact-details">
+                        <div class="contact-item">
+                            <div class="contact-icon">📱</div>
+                            <div class="contact-text">
+                                <h4>Телефон</h4>
+                                <p><a href="tel:+79106685577">+7 (910) 668-55-77</a></p>
+                                <p>WhatsApp, Telegram, Viber</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon">✉️</div>
+                            <div class="contact-text">
+                                <h4>Email</h4>
+                                <p><a href="mailto:kuznetsov@elektro-tver.ru">kuznetsov@elektro-tver.ru</a></p>
+                                <p>Письма обрабатываются в течение 2 часов</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon">🕒</div>
+                            <div class="contact-text">
+                                <h4>Режим работы</h4>
+                                <p>Пн-Сб: 8:00 - 20:00</p>
+                                <p>Вс: Выходной (экстренные вызовы)</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon">📍</div>
+                            <div class="contact-text">
+                                <h4>Адрес</h4>
+                                <p>г. Тверь, ул. Симеоновская, 25</p>
+                                <p>Выезд по всему городу и области</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="requisites">
+                        <h4><span>💼</span> Реквизиты ИП</h4>
+                        <p><strong>Полное наименование:</strong> ИП Кузнецов Кирилл Станиславович</p>
+                        <p><strong>ИНН:</strong> 690412345678</p>
+                        <p><strong>ОГРНИП:</strong> 320690000123456</p>
+                        <p><strong>Р/с:</strong> 40802810123450006789 в ПАО Сбербанк г. Тверь</p>
+                        <p><strong>Корр. счет:</strong> 30101810800000000602</p>
+                        <p><strong>БИК:</strong> 042809602</p>
+                    </div>
+                </div>
+                
+                <div class="contact-form">
+                    <h3 style="text-align: center; margin-bottom: 30px; color: var(--primary-dark);">Отправить заявку</h3>
+                    <form id="inquiryForm">
+                        <div class="form-group">
+                            <label for="name">Ваше имя *</label>
+                            <input type="text" id="name" required placeholder="Введите ваше имя">
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Телефон *</label>
+                            <input type="tel" id="phone" required placeholder="+7 (___) ___-__-__">
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" placeholder="your@email.ru">
+                        </div>
+                        <div class="form-group">
+                            <label for="objectType">Тип объекта *</label>
+                            <select id="objectType" required>
+                                <option value="">Выберите тип объекта</option>
+                                <option>Квартира</option>
+                                <option>Частный дом</option>
+                                <option>Офис</option>
+                                <option>Магазин</option>
+                                <option>Кафе/Ресторан</option>
+                                <option>Производство</option>
+                                <option>Другое</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Описание работ *</label>
+                            <textarea id="message" required placeholder="Опишите, какие работы вам необходимы"></textarea>
+                            <p class="form-note">Например: "Нужна полная замена проводки в 3-комнатной квартире 75 м², 40 розеток, 25 точек освещения"</p>
+                        </div>
+                        <button type="submit" class="btn">Отправить заявку</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <span class="footer-logo">КК</span>
+                <h3>ИП Кузнецов Кирилл Станиславович</h3>
+                <p class="footer-desc">Профессиональные электромонтажные работы в Твери и Тверской области с 2014 года. Гарантия на все виды работ. Использую только качественные материалы и современное оборудование.</p>
+                <p>📱 +7 (910) 668-55-77 | ✉️ kuznetsov@elektro-tver.ru</p>
+                <p class="footer-legal">
+                    © 2026 ИП Кузнецов Кирилл Станиславович. Все права защищены.<br>
+                    ИНН 690412345678 | ОГРНИП 320690000123456<br>
+                    г. Тверь, ул. Симеоновская, 25
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Navigation active link handling
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', function() {
+                document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+        
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                if(targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if(targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // Calculator functionality
+        document.getElementById('calcBtn').addEventListener('click', function() {
+            const square = parseFloat(document.getElementById('square').value) || 100;
+            const rooms = parseFloat(document.getElementById('rooms').value) || 4;
+            const power = parseFloat(document.getElementById('power').value) || 15;
+            const objType = document.getElementById('objType').value;
+            
+            // Base rates per square meter by object type
+            const baseRates = {
+                'Квартира': 1800,
+                'Частный дом': 2500,
+                'Офис': 2200,
+                'Магазин': 2400,
+                'Кафе/Ресторан': 2800,
+                'Производство': 3200
+            };
+            
+            const baseRate = baseRates[objType] || 2000;
+            
+            // Complexity multiplier based on power and rooms
+            const complexityMultiplier = 1 + (power / 50) + (rooms / 20);
+            
+            // Calculate total cost
+            let totalCost = square * baseRate * complexityMultiplier;
+            
+            // Additional services adjustment (simplified)
+            const checkboxes = document.querySelectorAll('.calc-checkbox input:checked');
+            totalCost *= (1 + (checkboxes.length - 2) * 0.15);
+            
+            // Calculate components
+            const materialsCost = totalCost * 0.45;
+            const workCost = totalCost * 0.35;
+            const designCost = totalCost * 0.12;
+            const commissioningCost = totalCost * 0.08;
+            
+            // Calculate duration (days)
+            const duration = Math.max(3, Math.ceil(square / 30) + Math.ceil(rooms / 2));
+            
+            // Format currency
+            const formatter = new Intl.NumberFormat('ru-RU', {
+                style: 'currency',
+                currency: 'RUB',
+                minimumFractionDigits: 0,
+                maximumFractionDigits: 0
+            });
+            
+            // Update result display
+            document.getElementById('totalCost').textContent = formatter.format(totalCost);
+            document.getElementById('duration').textContent = duration + ' дней';
+            document.getElementById('costPerSq').textContent = formatter.format(totalCost / square);
+            document.getElementById('materialsCost').textContent = formatter.format(materialsCost);
+            document.getElementById('workCost').textContent = formatter.format(workCost);
+            document.getElementById('designCost').textContent = formatter.format(designCost);
+            document.getElementById('commissioningCost').textContent = formatter.format(commissioningCost);
+            
+            // Show result with animation
+            const resultEl = document.getElementById('calcResult');
+            resultEl.classList.add('show');
+            
+            // Scroll to result
+            resultEl.scrollIntoView({behavior: 'smooth', block: 'center'});
+        });
+        
+        // Form submission handling
+        document.getElementById('inquiryForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Simple validation
+            const name = document.getElementById('name').value.trim();
+            const phone = document.getElementById('phone').value.trim();
+            const message = document.getElementById('message').value.trim();
+            
+            if(!name || !phone || !message) {
+                alert('Пожалуйста, заполните все обязательные поля формы');
+                return;
+            }
+            
+            // Show success message
+            const submitBtn = this.querySelector('button[type="submit"]');
+            const originalText = submitBtn.textContent;
+            
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Отправка...';
+            
+            setTimeout(() => {
+                alert('Спасибо за вашу заявку! Я свяжусь с вами в ближайшее время для уточнения деталей.');
+                this.reset();
+                submitBtn.disabled = false;
+                submitBtn.textContent = originalText;
+                
+                // Scroll to top
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+            }, 1200);
+        });
+        
+        // Initialize calculator on page load
+        window.addEventListener('load', function() {
+            document.getElementById('calcBtn').click();
+        });
+    </script>
+</body>
+</html>
+
